@@ -10,6 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run build
+        shell: bash
         run: |
           chmod +x ./build.sh
           ./build.sh
